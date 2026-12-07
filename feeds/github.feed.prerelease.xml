@@ -5,6 +5,54 @@
     <link>https://github.com/PBH-BTN/PeerBanHelper/releases</link>
     <description>PeerBanHelper Releases (Including Pre-releases)</description>
     <item>
+      <title>v9.7.0-beta1</title>
+      <guid isPermaLink="true">https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.7.0-beta1</guid>
+      <description>&lt;![CDATA[&lt;blockquote&gt;
+&lt;p&gt;[!WARNING]&lt;br /&gt;
+此版本为&lt;strong&gt;测试版本&lt;/strong&gt;，可能并不稳定或者存在严重问题。此版本仅用于高阶用户尝鲜和测试用途，请勿用于生产环境。使用测试版本前，请做好数据备份，测试版本数据不保证可平滑升级到稳定版本。普通用户请下载&lt;a href="https://github.com/PBH-BTN/PeerBanHelper/releases/latest"&gt;最新正式版&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;[!WARNING]&lt;br /&gt;
+请做好数据备份，一旦升级到此版本，将无法降级到稳定版。如需降级则必须从备份中还原所有文件。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1&gt;下载器兼容性&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;因技术问题移除了 Tranmission 下载器的支持，详见 https://github.com/PBH-BTN/PeerBanHelper/issues/2097#issuecomment-7438003836 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;BiglyBT 适配器已更新，升级 PeerBanHelper 时请同时升级 BiglyBT 的 PeerBanHelper 适配器插件 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;BitComet 支持验证现在兼容 v2.24 Beta2 [20261126] 版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;新功能&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;冷启动反吸血检测 - 新的反吸血模块，专用于检测在大型种子上 0% 进度的 Peer。对于大于指定大小的任务将优先使用冷启动反吸血检测，以加速吸血 Peer 的检测速度，新的检测机制解决了在大型任务上可能需要上传大量数据才能检测到吸血行为的问题 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;规则模块调试 - 现在 PeerBanHelper WebUI 将显示已连接的 Peers/封禁列表记录的规则执行信息。点击即可详细查看每个规则模块执行的内部数据和上下文信息，用于排查故障和调整设置。 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;新增 Windows aarch64 的窗口内嵌 WebUI 标签卡支持 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;新的 BiglyBT 适配器协议，现在 BiglyBT 支持增量封禁，有效减少网络传输数据量和 CPU 时间 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;支持 Server酱 Max 与 Server酱³ SendKey 路由 @easychen &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;更改&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;重构插件系统 (请见 examples/rule-plugin 获取新插件系统示例插件) @Ghost-chu &lt;/li&gt;
+&lt;li&gt;BTN 网络新增 downloadType 字段，指示下载器类型。更新 BTN 协议版本号至 22 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;PeerBanHelper API 文档现在随 PeerBanHelper 本体提供，请查看内建的 OpenAPI 和 Swagger UI @Ghost-chu &lt;/li&gt;
+&lt;li&gt;优化部分数据库查询的查询性能 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;Docker 镜像现在支持 ghcr 源 @Gaojianli &lt;/li&gt;
+&lt;li&gt;WebView 现在通过 FFM 技术由 Native API 提供，不再依赖 Eclipse Standard Widget Toolkit (SWT) 组件库 @Ghost-chu &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;错误修复&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;修复 WebView 的一大堆奇怪小毛病和诡异行为 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;修复 ProgressChatBlocker 错误的线程安全声明导致并发 Peer 检查时数据可能被另一线程覆盖，导致反吸血准确性下降 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;[WebUI] 修复 ProgressCheatBlocker 的某些参数通过 WebUI 调整时，7% 被错误映射为 7，导致向后端传入 700% 值的问题 @Ghost-chu &lt;/li&gt;
+&lt;li&gt;[WebUI] 修复在特定日/夜模式切换时部分组件的调色板同步问题 @Ghost-chu &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Docker&lt;/h2&gt;
+&lt;p&gt;DockerHub: &lt;code&gt;ghostchu/peerbanhelper-snapshot:sha-a8d4c1d&lt;/code&gt;&lt;br /&gt;
+阿里云国内镜像加速: 测试版本不提供国内镜像加速&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;a href="https://docs.pbh-btn.com/docs/category/%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2"&gt;部署教程&lt;/a&gt; | &lt;a href="https://docs.pbh-btn.com/docs/faq"&gt;常见问题&lt;/a&gt; | &lt;a href="https://docs.pbh-btn.com/docs/category/%E4%B8%8B%E8%BD%BD%E5%99%A8%E9%85%8D%E7%BD%AE"&gt;如何设置下载器&lt;/a&gt; | &lt;a href="https://bbs.pbh-btn.com"&gt;PBH-BTN 论坛&lt;/a&gt;&lt;/p&gt;]]&gt;</description>
+      <pubDate>Mon, 07 Dec 2026 12:26:02 GMT</pubDate>
+      <link>https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.7.0-beta1</link>
+      <enclosure url="https://github.com/PBH-BTN/PeerBanHelper/releases/download/v9.7.0-beta1/peerbanhelper.torrent" length="19167" type="application/x-bittorrent"/>
+    </item>
+    <item>
       <title>v9.6.0</title>
       <guid isPermaLink="true">https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.6.0</guid>
       <description>&lt;![CDATA[&lt;p&gt;This version includes fix patches for important security issues.&lt;/p&gt;
@@ -1791,94 +1839,6 @@ v9.1.1 是 &lt;a href="https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.
       <pubDate>Thu, 20 Nov 2025 19:09:56 GMT</pubDate>
       <link>https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.1.0-beta2</link>
       <enclosure url="https://github.com/PBH-BTN/PeerBanHelper/releases/download/v9.1.0-beta2/peerbanhelper.torrent" length="139607" type="application/x-bittorrent"/>
-    </item>
-    <item>
-      <title>v9.1.0-beta1</title>
-      <guid isPermaLink="true">https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.1.0-beta1</guid>
-      <description>&lt;![CDATA[&lt;blockquote&gt;
-&lt;p&gt;[!WARNING]&lt;br /&gt;
-此版本为&lt;strong&gt;测试版本&lt;/strong&gt;，可能并不稳定或者存在严重问题。此版本仅用于高阶用户尝鲜和测试用途，请勿用于生产环境。使用测试版本前，请做好数据备份，测试版本数据不保证可平滑升级到稳定版本。普通用户请下载&lt;a href="https://github.com/PBH-BTN/PeerBanHelper/releases/latest"&gt;最新正式版&lt;/a&gt;。&lt;/p&gt;
-&lt;p&gt;[!WARNING]&lt;br /&gt;
-请做好数据备份，一旦升级到此版本，将无法降级到稳定版。如需降级则必须从备份中还原所有文件。&lt;/p&gt;
-&lt;p&gt;[!NOTE]&lt;br /&gt;
-自此版本开始，PeerBanHelper 将使用 Java 25 版本，使用 NoJava 和 Portable 的用户请注意升级 Java 运行时。使用 Docker 和 Install4j-WithJava 安装包的用户，运行时将自动升级。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2&gt;新功能&lt;/h2&gt;
-&lt;h3&gt;仪表盘统计数据&lt;/h3&gt;
-&lt;p&gt;@Ghost-chu &lt;/p&gt;
-&lt;p&gt;新增 “近7天会话唯一IP数量” 参考值，以便用户对比不同时间段 Peer 活动会话概览。  &lt;br /&gt;
-&lt;em&gt;数据统计基于会话跟踪服务，实际值可能与参考值有所出入，数据仅供参考。&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img width="1797" height="359" alt="image" src="https://github.com/user-attachments/assets/63800cf9-dcde-4896-a55e-2094d6400e50" /&gt;&lt;/p&gt;
-&lt;h3&gt;IP 统计&lt;/h3&gt;
-&lt;p&gt;@Gaojianli @Ghost-chu &lt;/p&gt;
-&lt;p&gt;图表新增 IP 统计功能，基于会话跟踪服务统计数据，生成统计时段内的 Peer 连接情况概览。以便直观计算和统计和对比不同时段内的 Peer 活动情况。&lt;br /&gt;
-&lt;em&gt;数据统计基于会话跟踪服务，实际值可能与参考值有所出入，数据仅供参考。&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img width="1820" height="817" alt="image" src="https://github.com/user-attachments/assets/a353bc66-593b-4460-a970-f6f07a314850" /&gt;&lt;/p&gt;
-&lt;h3&gt;字段排序支持&lt;/h3&gt;
-&lt;p&gt;@Gaojianli @Ghost-chu &lt;/p&gt;
-&lt;p&gt;封禁日志、访问记录、封禁记录等表格全面支持字段排序。现在你可以通过表格上的排序指示器进行多条件组合升序、降序排序。以便更加直观、直接、快速的整理数据。&lt;/p&gt;
-&lt;p&gt;&lt;img width="1830" height="107" alt="image" src="https://github.com/user-attachments/assets/b24a930a-228d-451b-9eef-a39021c5bd6a" /&gt;&lt;/p&gt;
-&lt;h3&gt;封禁列表重映射&lt;/h3&gt;
-&lt;p&gt;@KagurazakaNyaa @Ghost-chu &lt;/p&gt;
-&lt;p&gt;新的 “封禁列表重映射” 选项允许在向下载器更新 IP 封禁列表时，将单个 IP 地址映射到更广泛的范围，并生成 CIDR 表达式传入。该选项默认对 IPv6 地址开启，以改善随机 IPv6 地址的封禁效能。由于限制，目前暂时不支持 qBittorrent https://github.com/qbittorrent/qBittorrent/pull/23157 。&lt;/p&gt;
-&lt;p&gt;&lt;img width="1863" height="815" alt="image" src="https://github.com/user-attachments/assets/c3cc8471-0700-4fd1-a197-85bddbf82108" /&gt;&lt;/p&gt;
-&lt;h3&gt;任务反吸血&lt;/h3&gt;
-&lt;p&gt;@Ghost-chu &lt;/p&gt;
-&lt;p&gt;任务反吸血模块替代了原有的迅雷相关封禁的 PeerID/客户端名称 规则，现在 PeerBanHelper 将根据预设逻辑对已知默认设置存在不良行为的客户端进行管控。具体如下：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;如果是非 0019 版本的其他版本迅雷，则直接进行封禁。&lt;/li&gt;
-&lt;li&gt;如果是 0019 版本的迅雷，由于迅雷官方添加了下载过程中向其它用户提供上传的功能，但由于仍然不会做种，因此 PBH 将仅拒绝其连接到做种任务&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;在未来我们计划添加对 BT 播放器等类似的管控规则。升级后，请检查 PeerID/客户端名称规则列表，并删除迅雷有关规则（除 -SD 外）。&lt;/p&gt;
-&lt;p&gt;&lt;img width="1611" height="638" alt="image" src="https://github.com/user-attachments/assets/58487d62-70c1-4620-9859-3a1da024a73b" /&gt;&lt;/p&gt;
-&lt;h3&gt;其它新功能&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;【实验性】预载适配 Transmission 未发布的 RPC API 更改，支持读取 peer_id, bytes_to_client 和 bytes_to_peer 字段，提供 Transmission 上的完整反吸血能力 @cdowen @Ghost-chu &lt;/li&gt;
-&lt;li&gt;【实验性】新增演示模式 （Demo Mode），以演示模式启动时，接口将积极拒绝所有写入和修改请求，并从响应中排除、替换敏感数据字段。@Ghost-chu&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;功能改进&lt;/h2&gt;
-&lt;h3&gt;进度反作弊&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;现在支持来自同一 IP 地址不同端口的多重连接，现在能够正确单个连接计算传输量而不是按照回退进行叠加计算，避免出现错误的累积，改善了检测误封禁率 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;现在分离存储网段和单个 IP 的流量跟踪数据，pcb 数据表现已废弃，并可能在未来删除以回收存储空间 @Ghost-chu &lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;错误修复&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;修复进度反作弊器针对解封事件的监听器未被正确注册以重置相关跟踪项数据的问题 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;修复 WebUI 部分页面当重新进行查询时，没有正确跳回第一页结果的问题 @Gaojianli &lt;/li&gt;
-&lt;li&gt;修复特殊情况下表创建和表升级可能出现 SQLException 的问题 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;修复传递 orderBy 参数时，默认排序优先级比用户传递排序参数优先级更高的问题 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;修复 Java 运行时升级后，Docker 用户需要删除 JAVA_OPTS 和 JAVA_HOME 环境变量才能启动容器的问题 @Ghost-chu &lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;删除的功能&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;PTRBlacklist （DNS 反向解析封禁）模块已在此版本中完全删除，因为其性能非常糟糕，且完全没有任何实质性作用 @Ghost-chu @Gaojianli &lt;/li&gt;
-&lt;li&gt;【实验室】事务批量封禁列表提交已被删除，因为该功能会导致并发写时出现 SQLException，且是否启用该功能在实践中性能差距并不大 @Ghost-chu&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;其他更改&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;改进了 Win32 平台工作集裁剪条件，并改善了 GC 后一段时间内的进程计算性能 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;调整汇总设置首选项有关 Peers 跟踪的选项到统一的模块下 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;允许使用 ExternalSwitch 关闭自动修改 qBittorrent 设置的逻辑 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;Github API 检查更新时的 429 错误现在打印到控制台 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;改进了部分 WebAPI 的性能 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;项目从 Maven 迁移到 Gradle 以便改善构建灵活性和构建性能 @Gaojianli&lt;/li&gt;
-&lt;li&gt;Github 工作流和 Docker 构建改进 @Gaojianli &lt;/li&gt;
-&lt;li&gt;预载 Client Analyse 统计服务、图表接口 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;调整部分数据表的索引 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;重构 Active Monitoring Module，拆分统计功能到单独模块，以更好的解耦合并降低维护难度 @Ghost-chu&lt;/li&gt;
-&lt;li&gt;优化了 SQLite 数据库的性能表现 @Ghost-chu &lt;/li&gt;
-&lt;li&gt;固定 Java 版本基准为 Java 25，调整更新 Docker 容器、install4j、软件包、Portable 包的启动命令 @Ghost-chu &lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2&gt;Docker&lt;/h2&gt;
-&lt;p&gt;DockerHub: &lt;code&gt;ghostchu/peerbanhelper-snapshot:v9.1.0-beta1&lt;/code&gt;&lt;br /&gt;
-阿里云国内镜像加速: 测试版本不提供国内镜像加速源&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;&lt;a href="https://docs.pbh-btn.com/docs/category/%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2"&gt;部署教程&lt;/a&gt; | &lt;a href="https://docs.pbh-btn.com/docs/faq"&gt;常见问题&lt;/a&gt; | &lt;a href="https://docs.pbh-btn.com/docs/category/%E4%B8%8B%E8%BD%BD%E5%99%A8%E9%85%8D%E7%BD%AE"&gt;如何设置下载器&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: https://github.com/PBH-BTN/PeerBanHelper/compare/v9.0.1...v9.1.0-beta1&lt;/p&gt;]]&gt;</description>
-      <pubDate>Thu, 20 Nov 2025 11:27:42 GMT</pubDate>
-      <link>https://github.com/PBH-BTN/PeerBanHelper/releases/tag/v9.1.0-beta1</link>
-      <enclosure url="https://github.com/PBH-BTN/PeerBanHelper/releases/download/v9.1.0-beta1/peerbanhelper.torrent" length="139607" type="application/x-bittorrent"/>
     </item>
   </channel>
 </rss>
